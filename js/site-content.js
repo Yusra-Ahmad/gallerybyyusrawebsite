@@ -1,4 +1,18 @@
 // Add artwork and workshop offerings here; no database or build step is needed.
+export function getArtworkSlug(artwork) {
+  return (artwork.slug || artwork.title || artwork.description || artwork.alt)
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export function getArtworkCategoryName(category) {
+  return category === "ink-art" ? "alcohol ink art" : category.replaceAll("-", " ");
+}
+
 export const artworks = [
   {
     category: "calligraphy",

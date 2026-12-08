@@ -6,4 +6,10 @@ A small, static portfolio for Arabic calligraphy, quilling, ink art, painting, a
 
 The page uses Open Graph and Twitter Card metadata in `index.html` to show `assets/social-preview.jpg` when the site is shared. Keep this image at 1200 × 630 pixels and update its absolute URL in the metadata if the domain changes.
 
+## Workshop and artwork pages
+
+`team-workshops.html` is the dedicated page for Berlin team and group workshops. Its enquiry links point to the group Google Form. Artwork detail views use `artwork.html?slug=...`; each slug is derived from the artwork title in `js/site-content.js`.
+
+`collection.html` displays the artwork collection with category filters and page navigation. The homepage shows three pieces at a time on larger screens and four on mobile. `sitemap.xml` lists the homepage, collection, group workshop page, and artwork detail URLs. When adding or removing artwork, update the corresponding sitemap entries. `robots.txt` points crawlers to the sitemap.
+
 The same static files can be served from a GitHub Pages project URL or a custom domain later.
