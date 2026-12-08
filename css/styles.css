@@ -647,6 +647,27 @@ h2 em {
   color: #393987;
 }
 
+.workshop-copy > .workshop-dates-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: fit-content;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f0cce6;
+  cursor: pointer;
+  font-size: 0.8rem;
+  text-decoration: underline;
+  text-decoration-color: rgba(240, 204, 230, 0.65);
+  text-underline-offset: 0.25em;
+}
+
+.workshop-dates-link span {
+  color: #fff;
+}
+
 .workshop-booking-note .text-link {
   display: flex;
   width: fit-content;
@@ -1336,6 +1357,253 @@ h2 em {
   line-height: 1.7;
 }
 
+.workshop-faq-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2.5rem, 8vw, 7rem);
+  align-items: start;
+}
+
+.workshop-faq-heading {
+  position: sticky;
+  top: 2rem;
+}
+
+.workshop-faq-heading .eyebrow {
+  color: var(--rust-dark);
+}
+
+.workshop-faq-heading h2 {
+  max-width: 13ch;
+  margin-bottom: 1rem;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1.05;
+}
+
+.workshop-faq-heading > p:last-child {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+}
+
+.workshop-faq-heading .text-link,
+.workshop-faq-list a {
+  color: var(--rust-dark);
+}
+
+.workshop-faq-list details {
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.workshop-faq-list details:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.workshop-faq-list summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.35;
+  cursor: pointer;
+  list-style: none;
+}
+
+.workshop-faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.workshop-faq-list summary::after {
+  flex: 0 0 auto;
+  color: var(--rust-dark);
+  content: "+";
+  font-family: Arial, sans-serif;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.workshop-faq-list details[open] summary::after {
+  content: "\2212";
+}
+
+.workshop-faq-list summary:focus-visible,
+.workshop-faq-list a:focus-visible {
+  outline: 2px solid var(--rust-dark);
+  outline-offset: 4px;
+}
+
+.workshop-faq-list details > p {
+  max-width: 42rem;
+  margin: 0.8rem 2rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.workshop-faq-list details > .text-link {
+  margin: 0.75rem 0 0;
+  font-size: 0.78rem;
+}
+
+.workshop-faq-list .js-open-workshop-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.upcoming-workshops {
+  position: fixed;
+  width: min(70rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: min(90vh, 58rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 5rem rgba(20, 12, 24, 0.25);
+}
+
+.upcoming-workshops::backdrop {
+  background: rgba(30, 22, 36, 0.62);
+  backdrop-filter: blur(3px);
+}
+
+.upcoming-workshops-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.upcoming-workshops-heading .eyebrow {
+  margin-bottom: 0.55rem;
+  color: var(--rust-dark);
+}
+
+.upcoming-workshops-heading h2 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.upcoming-workshops-heading p:last-child {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.upcoming-workshops-close {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 2.75rem;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 1.65rem;
+  line-height: 1;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.upcoming-workshops-close:hover {
+  background: var(--paper-deep);
+  transform: rotate(90deg);
+}
+
+.upcoming-workshop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.upcoming-workshop-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
+}
+
+.upcoming-workshop-flyer {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  background: var(--paper);
+  color: var(--rust-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.upcoming-workshop-flyer:hover {
+  border-color: var(--rust-dark);
+  box-shadow: 0 0.7rem 2rem rgba(57, 43, 64, 0.12);
+}
+
+.upcoming-workshop-flyer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 65vh;
+  object-fit: contain;
+  background: #fff;
+}
+
+.upcoming-workshop-flyer > span {
+  padding: 0 1rem 0.9rem;
+}
+
+.upcoming-workshop-flyer > span > span {
+  margin-left: 0.25rem;
+}
+
+.upcoming-workshop-status {
+  padding-left: 0.8rem;
+  margin: 0.8rem 0 0;
+  border-left: 2px solid var(--rust-dark);
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .upcoming-workshops {
+    width: calc(100% - 1rem);
+    max-height: 94vh;
+    padding: 1.25rem;
+    border-radius: 0.9rem;
+  }
+
+  .upcoming-workshops-heading {
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .upcoming-workshops-heading h2 {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
+  .upcoming-workshop-flyer img {
+    max-height: none;
+  }
+}
+
 .about-section > .eyebrow {
   margin-bottom: 1.5rem;
 }
@@ -1383,6 +1651,12 @@ h2 em {
 
 .contact-inner h2 em {
   color: var(--rust);
+}
+
+.contact-intro {
+  max-width: 39rem;
+  margin: -0.5rem auto 1.7rem;
+  color: var(--ink-soft);
 }
 
 .contact-actions {
@@ -1550,9 +1824,19 @@ h2 em {
   }
 
   .team-workshop-details,
-  .artwork-detail-layout {
+  .artwork-detail-layout,
+  .workshop-faq-section,
+  .upcoming-workshop-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
+  }
+
+  .workshop-faq-heading {
+    position: static;
+  }
+
+  .workshop-faq-heading h2 {
+    max-width: 18ch;
   }
 
   .artwork-detail-copy {

@@ -12,4 +12,6 @@ The page uses Open Graph and Twitter Card metadata in `index.html` to show `asse
 
 `collection.html` displays the artwork collection with category filters and page navigation. The homepage shows three pieces at a time on larger screens and four on mobile. `sitemap.xml` lists the homepage, collection, group workshop page, and artwork detail URLs. When adding or removing artwork, update the corresponding sitemap entries. `robots.txt` points crawlers to the sitemap.
 
+Current public workshop dates, venues, prices, and flyer images are in the `#upcoming-workshops` dialog in `index.html`. Visitors can open it from the workshop section; each flyer links to the workshop enquiry form. Update or remove dated listings as soon as a session has passed, and confirm availability and booking links before publishing.
+
 The same static files can be served from a GitHub Pages project URL or a custom domain later.

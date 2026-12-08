@@ -19,6 +19,9 @@ const filterButtons = document.querySelectorAll("[data-filter]");
 const heroVideo = document.querySelector(".hero-art-video");
 const main = document.querySelector("#main");
 const workshopDetail = document.querySelector("#workshop-detail");
+const upcomingWorkshopDialog = document.querySelector("#upcoming-workshops");
+const openUpcomingWorkshopButtons = document.querySelectorAll(".js-open-workshop-dialog");
+const closeUpcomingWorkshopButton = document.querySelector(".upcoming-workshops-close");
 const workshopDetailTitle = document.querySelector("#workshop-detail-title");
 const workshopDetailDescription = document.querySelector("#workshop-detail-description");
 const workshopDetailImage = document.querySelector("#workshop-detail-image");
@@ -27,6 +30,7 @@ const workshopGallery = document.querySelector("#workshop-gallery");
 const workshopGalleryTitle = document.querySelector("#workshop-gallery-title");
 const mainSections = Array.from(main.children);
 const pageTitle = document.title;
+const quillingWorkshopFormUrl = "https://forms.gle/GM2MoxY5tszwrLCx6";
 let currentArtworkFilter = "all";
 let wasWorkshopDetail = false;
 
@@ -175,7 +179,10 @@ function renderWorkshopDetail() {
   workshopDetailDescription.textContent = workshop.description;
   workshopDetailImage.src = workshop.image;
   workshopDetailImage.alt = workshop.alt;
-  workshopDetailBooking.href = "https://forms.gle/DNwT2agG7HuWeEau7";
+  workshopDetailBooking.href =
+    workshop.slug === "quilling-with-painting"
+      ? quillingWorkshopFormUrl
+      : "https://forms.gle/DNwT2agG7HuWeEau7";
   workshopDetailBooking.target = "_blank";
   workshopDetailBooking.rel = "noopener noreferrer";
   workshopDetailBooking.textContent = "Sign up for this workshop ↗";
@@ -217,6 +224,32 @@ filterButtons.forEach((button) => {
     renderArtworks(button.dataset.filter);
   });
 });
+
+if (upcomingWorkshopDialog instanceof HTMLDialogElement) {
+  openUpcomingWorkshopButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!upcomingWorkshopDialog.open) {
+        upcomingWorkshopDialog.showModal();
+      }
+    });
+  });
+
+  closeUpcomingWorkshopButton?.addEventListener("click", () => {
+    upcomingWorkshopDialog.close();
+  });
+
+  upcomingWorkshopDialog.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      upcomingWorkshopDialog.close();
+    }
+  });
+
+  upcomingWorkshopDialog.addEventListener("click", (event) => {
+    if (event.target === upcomingWorkshopDialog) {
+      upcomingWorkshopDialog.close();
+    }
+  });
+}
 
 renderArtworks();
 renderWorkshops();

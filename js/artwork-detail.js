@@ -15,6 +15,7 @@ const price = document.querySelector("#artwork-detail-price");
 const description = document.querySelector("#artwork-detail-description");
 const metadata = document.querySelector("#artwork-detail-metadata");
 const inquiry = document.querySelector("#artwork-detail-inquiry");
+const inquiryNote = document.querySelector("#artwork-detail-note");
 const canonical = document.querySelector('link[rel="canonical"]');
 const descriptionMeta = document.querySelector('meta[name="description"]');
 const openGraphUrl = document.querySelector('meta[property="og:url"]');
@@ -89,11 +90,15 @@ function renderArtwork(artwork) {
   inquiry.rel = contact.instagramUrl ? "noopener noreferrer" : "";
   inquiry.textContent =
     currentStatus === "sold"
-      ? "Order a similar piece"
+      ? "Ask about a similar piece"
       : currentStatus === "available"
-        ? "Ask to buy"
-        : "Ask about this piece";
+        ? "Ask about buying"
+        : "Ask about availability";
   inquiry.setAttribute("aria-label", `${inquiry.textContent}: ${name}`);
+  inquiryNote.textContent =
+    currentStatus === "sold"
+      ? "Message me on Instagram with the artwork title to ask about a similar piece, pricing, and delivery or collection options."
+      : "Message me on Instagram with the artwork title to ask about its price, availability, and delivery or collection options.";
 
   document.title = `${name} — Handmade ${categoryName} | Gallery by Yusra`;
   canonical.href = canonicalUrl;
