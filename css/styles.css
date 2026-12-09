@@ -372,6 +372,43 @@ h2 em {
   gap: clamp(1rem, 2.5vw, 2rem);
 }
 
+.collection-page .artwork-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.85rem, 1.5vw, 1.25rem);
+}
+
+.collection-page.section-space {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.collection-page .artwork-detail-back {
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+}
+
+.collection-page .section-heading {
+  align-items: center;
+  margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.collection-page h1 {
+  max-width: 18ch;
+  font-size: clamp(3rem, 6vw, 5.6rem);
+}
+
+.collection-page h1 > span,
+.collection-page h1 > em {
+  display: block;
+}
+
+.collection-page h1 > em {
+  color: var(--rust-dark);
+  font-style: italic;
+}
+
+.collection-page .collection-filters {
+  margin-bottom: 1.5rem;
+}
+
 .artwork-actions {
   display: flex;
   min-height: 3.25rem;
@@ -384,16 +421,6 @@ h2 em {
 .artwork-show-more {
   min-width: 9rem;
   margin-left: auto;
-}
-
-.artwork-page-button {
-  min-width: 9rem;
-}
-
-.artwork-page-status {
-  margin: 0;
-  color: var(--ink-soft);
-  font-size: 0.8rem;
 }
 
 .artwork-card {
@@ -581,6 +608,10 @@ h2 em {
 @media (max-width: 1100px) {
   .artwork-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collection-page .artwork-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -1917,6 +1948,16 @@ h2 em {
   .artwork-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+  }
+
+  .collection-page .artwork-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .collection-page h1 {
+    max-width: 16ch;
+    font-size: clamp(2.7rem, 10vw, 3.6rem);
   }
 
   .workshop-inner {

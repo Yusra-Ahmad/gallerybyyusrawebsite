@@ -12,7 +12,7 @@ The page uses Open Graph and Twitter Card metadata in `index.html` to show `asse
 
 Workshop offerings and their detail-page galleries are maintained in `js/site-content.js`; group-workshop cards are listed in `team-workshops.html`. Keep the two listings in sync when adding workshop activities.
 
-`collection.html` displays the artwork collection with category filters and page navigation. The homepage shows three pieces at a time on larger screens and four on mobile. `sitemap.xml` lists the homepage, collection, group workshop page, and artwork detail URLs. When adding or removing artwork, update the corresponding sitemap entries. `robots.txt` points crawlers to the sitemap.
+`collection.html` displays every artwork in a responsive grid with category filters. The homepage shows three pieces at a time on larger screens and four on mobile. `sitemap.xml` lists the homepage, collection, group workshop page, and artwork detail URLs. When adding or removing artwork, update the corresponding sitemap entries. `robots.txt` points crawlers to the sitemap.
 
 The homepage previews three workshops and links to the full activity list on `team-workshops.html`.
 

@@ -2,13 +2,13 @@ import {
   artworks,
   contact,
   workshops,
-} from "./site-content.js?v=workshop-gallery-2026-12-09";
+} from "./site-content.js?v=artwork-sold-status-2026-12-09";
 import {
   createArtworkCard,
   createCollectionUrl,
   getArtworkPageSize,
   getVisibleArtworks,
-} from "./artwork-gallery.js?v=workshop-gallery-2026-12-09";
+} from "./artwork-gallery.js?v=artwork-sold-status-2026-12-09";
 import { setupSiteNavigation } from "./site-nav.js";
 
 const artworkGrid = document.querySelector("#artwork-grid");
@@ -88,7 +88,7 @@ function renderArtworks(category = "all") {
 
   itemsToRender.forEach((artwork) => artworkGrid.append(createArtworkCard(artwork)));
   artworkShowMoreButton.hidden = visibleArtworks.length <= pageSize;
-  artworkShowMoreButton.href = createCollectionUrl(category, 2);
+  artworkShowMoreButton.href = createCollectionUrl(category);
 }
 
 function renderWorkshops() {

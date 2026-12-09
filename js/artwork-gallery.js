@@ -1,4 +1,4 @@
-import { contact, getArtworkCategoryName, getArtworkSlug } from "./site-content.js?v=workshop-gallery-2026-12-09";
+import { contact, getArtworkCategoryName, getArtworkSlug } from "./site-content.js?v=artwork-sold-status-2026-12-09";
 
 export function getArtworkPageSize() {
   return window.matchMedia("(max-width: 700px)").matches ? 4 : 3;
@@ -18,8 +18,8 @@ export function getVisibleArtworks(artworks, category = "all") {
   ];
 }
 
-export function createCollectionUrl(category, page) {
-  const params = new URLSearchParams({ category, page: String(page) });
+export function createCollectionUrl(category) {
+  const params = new URLSearchParams({ category });
   return `collection.html?${params}`;
 }
 

@@ -16,6 +16,7 @@ export function getArtworkCategoryName(category) {
 export const artworks = [
   {
     category: "calligraphy",
+    status: "sold",
     featured: true,
     image: "assets/artwork/arabic-calligraphy-turquoise-canvas.jpg",
     alt: "A turquoise and deep blue calligraphy canvas displayed outdoors.",
@@ -23,6 +24,7 @@ export const artworks = [
   },
   {
     category: "calligraphy",
+    status: "sold",
     image: "assets/artwork/arabic-calligraphy-names-of-allah.jpg",
     alt: "A colorful Arabic calligraphy painting featuring the names of Allah.",
     title: "The Names of Allah",
@@ -53,6 +55,7 @@ export const artworks = [
   },
   {
     category: "calligraphy",
+    status: "sold",
     image: "assets/artwork/arabic-calligraphy-remembrance.jpg",
     alt: "Three framed Arabic calligraphy pieces featuring the phrases Allah, Alhamdulillah, and Subhan Allah.",
     title: "Words of Remembrance",
@@ -90,6 +93,7 @@ export const artworks = [
   },
   {
     category: "quilling",
+    status: "sold",
     image: "assets/artwork/quilling-IMG_5703.jpg",
     alt: "A framed painting of a domed building decorated with colorful quilled flowers.",
     title: "Quilled Floral Architecture",
@@ -126,6 +130,7 @@ export const artworks = [
   },
   {
     category: "quilling",
+    status: "sold",
     image: "assets/artwork/quilling-yellow-paper-bouquet.jpg",
     alt: "A dimensional bouquet of yellow and white quilled flowers tied with a ribbon.",
     title: "Yellow Paper Bouquet",
