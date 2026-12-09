@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Painted tote bag workshop illustration</title>
+  <rect width="640" height="480" fill="#efe6f0"/>
+  <circle cx="520" cy="92" r="44" fill="#e2bfd8"/>
+  <path d="M225 150c0-63 39-104 95-104s95 41 95 104" fill="none" stroke="#794d75" stroke-linecap="round" stroke-width="18"/>
+  <path d="M176 145h288l31 282H145z" fill="#f8f2e9" stroke="#794d75" stroke-linejoin="round" stroke-width="8"/>
+  <path d="M216 279c28-50 67-49 90-12 22-38 62-38 87 12-29 1-41 22-56 39-17-20-32-21-46-1-18-20-34-37-75-38z" fill="#d98fbe"/>
+  <path d="M306 266c-2-35-23-54-43-57m43 57c5-38 26-55 47-59" fill="none" stroke="#74866b" stroke-linecap="round" stroke-width="8"/>
+  <circle cx="262" cy="205" r="11" fill="#d8a7c7"/>
+  <circle cx="358" cy="200" r="11" fill="#d8a7c7"/>
+  <path d="M254 336c21 20 42 21 62 2 21 20 43 20 66-1" fill="none" stroke="#a64e91" stroke-linecap="round" stroke-width="7"/>
+  <path d="M196 184l10 12m228 8 12-11" stroke="#d8a7c7" stroke-linecap="round" stroke-width="8"/>
+  <path d="M103 403c29-14 54-14 80 0m272-15c30-13 57-12 82 4" fill="none" stroke="#c2b0c7" stroke-linecap="round" stroke-width="8"/>
+</svg>

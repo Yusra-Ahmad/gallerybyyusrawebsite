@@ -2,13 +2,13 @@ import {
   artworks,
   contact,
   workshops,
-} from "./site-content.js?v=artwork-pages-2026";
+} from "./site-content.js?v=workshop-gallery-2026-12-09";
 import {
   createArtworkCard,
   createCollectionUrl,
   getArtworkPageSize,
   getVisibleArtworks,
-} from "./artwork-gallery.js?v=collection-pages";
+} from "./artwork-gallery.js?v=workshop-gallery-2026-12-09";
 import { setupSiteNavigation } from "./site-nav.js";
 
 const artworkGrid = document.querySelector("#artwork-grid");
@@ -100,7 +100,7 @@ function renderWorkshops() {
     return;
   }
 
-  workshops.forEach((workshop) => {
+  workshops.slice(0, 3).forEach((workshop) => {
     const entry = document.createElement("article");
     entry.className = "workshop-entry";
 
@@ -226,16 +226,26 @@ filterButtons.forEach((button) => {
 });
 
 if (upcomingWorkshopDialog instanceof HTMLDialogElement) {
+  function openUpcomingWorkshopDialog() {
+    if (!upcomingWorkshopDialog.open) {
+      upcomingWorkshopDialog.showModal();
+    }
+  }
+
   openUpcomingWorkshopButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      if (!upcomingWorkshopDialog.open) {
-        upcomingWorkshopDialog.showModal();
-      }
-    });
+    button.addEventListener("click", openUpcomingWorkshopDialog);
   });
 
   closeUpcomingWorkshopButton?.addEventListener("click", () => {
     upcomingWorkshopDialog.close();
+  });
+
+  upcomingWorkshopDialog.addEventListener("close", () => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("show") === "upcoming-workshops") {
+      url.searchParams.delete("show");
+      window.history.replaceState(null, "", url);
+    }
   });
 
   upcomingWorkshopDialog.addEventListener("keydown", (event) => {
@@ -249,6 +259,10 @@ if (upcomingWorkshopDialog instanceof HTMLDialogElement) {
       upcomingWorkshopDialog.close();
     }
   });
+
+  if (new URLSearchParams(window.location.search).get("show") === "upcoming-workshops") {
+    openUpcomingWorkshopDialog();
+  }
 }
 
 renderArtworks();

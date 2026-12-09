@@ -3,7 +3,7 @@ import {
   contact,
   getArtworkCategoryName,
   getArtworkSlug,
-} from "./site-content.js?v=artwork-pages-2026";
+} from "./site-content.js?v=workshop-gallery-2026-12-09";
 import { setupSiteNavigation } from "./site-nav.js";
 
 const detail = document.querySelector("#artwork-detail");

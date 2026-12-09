@@ -217,7 +217,25 @@ export const workshops = [
     image: "assets/workshops/arabic-calligraphy.jpg",
     alt: "Arabic calligraphy artwork displayed beside red flowers.",
     description: "Explore Arabic lettering through a guided creative experience.",
-    gallery: [],
+    galleryTitle: "Arabic calligraphy workshop moments",
+    gallery: [
+      {
+        image: "assets/workshops/arabic-calligraphy/session-01.jpg",
+        alt: "Participants practicing Arabic calligraphy around a workshop table.",
+      },
+      {
+        image: "assets/workshops/arabic-calligraphy/session-02.jpg",
+        alt: "Close-up of a participant practicing Arabic lettering with a calligraphy pen.",
+      },
+      {
+        image: "assets/workshops/arabic-calligraphy/session-03.jpg",
+        alt: "A participant practicing Arabic calligraphy beside letterform practice sheets.",
+      },
+      {
+        image: "assets/workshops/arabic-calligraphy/session-04.jpg",
+        alt: "Hands-on Arabic calligraphy practice at a workshop.",
+      },
+    ],
   },
   {
     slug: "alcohol-ink-art",
@@ -313,9 +331,25 @@ export const workshops = [
     description: "A playful, textured painting experience.",
     gallery: [],
   },
+  {
+    slug: "tote-bag-painting",
+    title: "Tote Bag Painting",
+    image: "assets/workshops/tote-bag-painting.svg",
+    alt: "Illustration of a canvas tote decorated with painted flowers.",
+    description: "Personalise a reusable tote with colour, patterns, and your own design.",
+    gallery: [],
+  },
+  {
+    slug: "candle-painting",
+    title: "Candle Painting",
+    image: "assets/workshops/candle-painting.svg",
+    alt: "Illustration of a candle decorated with painted flowers.",
+    description: "Add colour and personal details in a relaxed guided candle-painting session.",
+    gallery: [],
+  },
 ];
 
 export const contact = {
-  email: "",
+  email: "gallerybyyusra@gmail.com",
   instagramUrl: "https://www.instagram.com/gallery.by.yusra/",
 };

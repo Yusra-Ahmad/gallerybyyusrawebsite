@@ -1,4 +1,4 @@
-import { contact, getArtworkCategoryName, getArtworkSlug } from "./site-content.js?v=collection-pages";
+import { contact, getArtworkCategoryName, getArtworkSlug } from "./site-content.js?v=workshop-gallery-2026-12-09";
 
 export function getArtworkPageSize() {
   return window.matchMedia("(max-width: 700px)").matches ? 4 : 3;

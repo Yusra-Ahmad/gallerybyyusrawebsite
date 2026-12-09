@@ -1,10 +1,10 @@
-import { artworks, getArtworkCategoryName } from "./site-content.js?v=collection-pages";
+import { artworks, getArtworkCategoryName } from "./site-content.js?v=workshop-gallery-2026-12-09";
 import {
   createArtworkCard,
   createCollectionUrl,
   getArtworkPageSize,
   getVisibleArtworks,
-} from "./artwork-gallery.js?v=collection-pages";
+} from "./artwork-gallery.js?v=workshop-gallery-2026-12-09";
 import { setupSiteNavigation } from "./site-nav.js";
 
 const grid = document.querySelector("#collection-grid");

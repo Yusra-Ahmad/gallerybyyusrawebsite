@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title">
+  <title id="title">Painted candle workshop illustration</title>
+  <rect width="640" height="480" fill="#f4e8e9"/>
+  <circle cx="500" cy="100" r="48" fill="#e7c8dc"/>
+  <path d="M329 90c-34 34-31 63 0 78 31-15 34-44 0-78z" fill="#e8aa58"/>
+  <path d="M330 120c-15 17-13 29 0 37 14-8 15-20 0-37z" fill="#fff0bd"/>
+  <path d="M320 168v38" stroke="#674b4e" stroke-linecap="round" stroke-width="9"/>
+  <path d="M218 414V208c0-20 17-37 38-37h128c21 0 38 17 38 37v206z" fill="#fff9ed" stroke="#826874" stroke-width="8"/>
+  <path d="M218 249h204" stroke="#d9c7c7" stroke-width="6"/>
+  <path d="M282 304c20-34 48-33 67-8 18-25 46-26 67 8-22 1-32 17-43 31-13-16-25-16-37-1-14-16-27-29-54-30z" fill="#d98fbe"/>
+  <path d="M349 299c-1-25-16-39-32-41m32 41c4-28 20-41 37-43" fill="none" stroke="#74866b" stroke-linecap="round" stroke-width="7"/>
+  <circle cx="319" cy="256" r="8" fill="#d8a7c7"/>
+  <circle cx="386" cy="252" r="8" fill="#d8a7c7"/>
+  <path d="M271 360c20 17 40 18 58 2 20 16 40 16 59-1" fill="none" stroke="#c88a51" stroke-linecap="round" stroke-width="7"/>
+  <path d="M168 420h296" stroke="#826874" stroke-linecap="round" stroke-width="8"/>
+  <path d="M118 165c16-16 32-16 48 0m358 141c18-17 35-17 53 0" fill="none" stroke="#c2b0c7" stroke-linecap="round" stroke-width="8"/>
+</svg>

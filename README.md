@@ -8,9 +8,15 @@ The page uses Open Graph and Twitter Card metadata in `index.html` to show `asse
 
 ## Workshop and artwork pages
 
-`team-workshops.html` is the dedicated page for Berlin team and group workshops. Its enquiry links point to the group Google Form. Artwork detail views use `artwork.html?slug=...`; each slug is derived from the artwork title in `js/site-content.js`.
+`team-workshops.html` presents public workshop registration and Berlin private/group booking options. Group enquiries point to the group Google Form. Artwork detail views use `artwork.html?slug=...`; each slug is derived from the artwork title in `js/site-content.js`.
+
+Workshop offerings and their detail-page galleries are maintained in `js/site-content.js`; group-workshop cards are listed in `team-workshops.html`. Keep the two listings in sync when adding workshop activities.
 
 `collection.html` displays the artwork collection with category filters and page navigation. The homepage shows three pieces at a time on larger screens and four on mobile. `sitemap.xml` lists the homepage, collection, group workshop page, and artwork detail URLs. When adding or removing artwork, update the corresponding sitemap entries. `robots.txt` points crawlers to the sitemap.
+
+The homepage previews three workshops and links to the full activity list on `team-workshops.html`.
+
+`404.html` is the branded not-found page used by GitHub Pages. Keep it out of `sitemap.xml`; it is for visitors following a broken or outdated link.
 
 Current public workshop dates, venues, prices, and flyer images are in the `#upcoming-workshops` dialog in `index.html`. Visitors can open it from the workshop section; each flyer links to the workshop enquiry form. Update or remove dated listings as soon as a session has passed, and confirm availability and booking links before publishing.
 

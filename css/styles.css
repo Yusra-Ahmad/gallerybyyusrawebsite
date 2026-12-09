@@ -703,10 +703,68 @@ h2 em {
   font-size: clamp(1.05rem, 2vw, 1.3rem);
 }
 
-.team-workshop-pricing {
-  margin: 1rem 0 0;
+.team-workshop-booking-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 68rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.team-workshop-booking-option {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.team-workshop-booking-option:nth-child(2) {
+  background: var(--paper-deep);
+}
+
+.team-workshop-booking-option .eyebrow {
+  margin-bottom: 0.55rem;
+}
+
+.team-workshop-booking-option h2 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  line-height: 1.15;
+}
+
+.team-workshop-booking-option > p:not(.eyebrow) {
+  max-width: 34rem;
+  margin-bottom: 1.2rem;
   color: var(--ink-soft);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
+}
+
+.team-workshop-booking-option .team-workshop-option-facts {
+  margin: 0 0 1.2rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.team-workshop-booking-actions {
+  display: grid;
+  width: 100%;
+  gap: 0.65rem;
+  margin-top: auto;
+}
+
+.team-workshop-booking-actions .button {
+  width: fit-content;
+  margin-top: 0;
+}
+
+.team-workshop-booking-option .button-outline {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
 }
 
 .team-workshop-options {
@@ -991,6 +1049,32 @@ h2 em {
   min-height: 65vh;
 }
 
+.site-404 {
+  display: flex;
+  min-height: 65vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.site-404 h1 {
+  margin-bottom: 1rem;
+}
+
+.site-404 > p:not(.eyebrow) {
+  max-width: 38rem;
+  color: var(--ink-soft);
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.25rem;
+}
+
 .text-link {
   display: inline-flex;
   align-items: center;
@@ -1070,17 +1154,25 @@ h2 em {
   border-top: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-.workshop-history h3,
-.workshop-benefits h3 {
+.workshop-history h3 {
   margin-bottom: 1.2rem;
   font-family: var(--serif);
   font-size: 1.5rem;
   font-weight: 400;
 }
 
+.workshop-list-more {
+  margin-top: 1.2rem;
+  color: #f0cce6;
+}
+
+.workshop-list-more span {
+  color: #fff;
+}
+
 .workshop-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
@@ -1280,83 +1372,6 @@ h2 em {
   }
 }
 
-.workshop-benefits {
-  grid-column: 1 / -1;
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  column-gap: clamp(2rem, 6vw, 5rem);
-  align-items: center;
-  padding: clamp(1.5rem, 4vw, 3.25rem);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 1.25rem;
-  background:
-    radial-gradient(ellipse at 100% 0, rgba(226, 178, 220, 0.15), transparent 42%),
-    rgba(255, 255, 255, 0.055);
-  box-shadow: 0 1.5rem 4rem rgba(23, 21, 69, 0.12);
-}
-
-.workshop-benefits > .eyebrow {
-  grid-column: 1;
-  margin-bottom: 0.8rem;
-  color: #e2b2dc;
-  font-size: 0.63rem;
-}
-
-.workshop-benefits h3 {
-  grid-column: 1;
-  max-width: 16ch;
-  margin: 0 0 0.85rem;
-  font-size: clamp(1.8rem, 3vw, 2.45rem);
-  line-height: 1.12;
-}
-
-.workshop-benefit-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-column: 2;
-  grid-row: 1 / span 3;
-  gap: 0.75rem;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.workshop-benefit-list li {
-  display: flex;
-  min-height: 2.8rem;
-  align-items: baseline;
-  gap: 0.7rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 0.84rem;
-  line-height: 1.4;
-}
-
-.workshop-benefit-list li:last-child {
-  border-bottom: 0;
-  grid-column: 1 / -1;
-}
-
-.workshop-benefit-list li::before {
-  display: inline-block;
-  flex: 0 0 auto;
-  color: #f0cce6;
-  content: "\2713";
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-.workshop-benefits-intro {
-  grid-column: 1;
-  max-width: 27rem;
-  margin: 0;
-  color: rgba(255, 255, 255, 0.75);
-  font-size: 0.88rem;
-  line-height: 1.7;
-}
-
 .workshop-faq-section {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
@@ -1458,9 +1473,9 @@ h2 em {
 
 .upcoming-workshops {
   position: fixed;
-  width: min(70rem, calc(100% - 2rem));
+  width: min(70rem, calc(100vw - 2rem));
   max-width: none;
-  max-height: min(90vh, 58rem);
+  max-height: min(95vh, 58rem);
   padding: clamp(1.25rem, 3vw, 2.5rem);
   overflow: auto;
   border: 1px solid var(--line);
@@ -1560,7 +1575,7 @@ h2 em {
   display: block;
   width: 100%;
   height: auto;
-  max-height: 65vh;
+  max-height: min(38vh, 36rem);
   object-fit: contain;
   background: #fff;
 }
@@ -1584,7 +1599,7 @@ h2 em {
 
 @media (max-width: 700px) {
   .upcoming-workshops {
-    width: calc(100% - 1rem);
+    width: calc(100vw - 1rem);
     max-height: 94vh;
     padding: 1.25rem;
     border-radius: 0.9rem;
@@ -1599,9 +1614,16 @@ h2 em {
     font-size: clamp(1.8rem, 8vw, 2.4rem);
   }
 
-  .upcoming-workshop-flyer img {
-    max-height: none;
+  .upcoming-workshop-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
   }
+
+  .upcoming-workshop-card {
+    width: min(100%, 34rem);
+    justify-self: center;
+  }
+
 }
 
 .about-section > .eyebrow {
@@ -1825,8 +1847,7 @@ h2 em {
 
   .team-workshop-details,
   .artwork-detail-layout,
-  .workshop-faq-section,
-  .upcoming-workshop-grid {
+  .workshop-faq-section {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
@@ -1848,14 +1869,6 @@ h2 em {
     justify-self: center;
   }
 
-  .workshop-benefit-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .workshop-benefits {
-    column-gap: 2rem;
-  }
-
   .team-workshop-activity-list {
     grid-template-columns: 1fr;
   }
@@ -1864,6 +1877,10 @@ h2 em {
 @media (max-width: 700px) {
   html {
     scroll-padding-top: 1rem;
+  }
+
+  .team-workshop-hero h1 {
+    font-size: clamp(2.6rem, 10vw, 3.8rem);
   }
 
   .hero {
@@ -1916,34 +1933,37 @@ h2 em {
     grid-column: auto;
   }
 
-  .workshop-list,
-  .workshop-benefit-list {
+  .workshop-list {
     grid-template-columns: 1fr;
     gap: 1rem;
   }
 
-  .workshop-benefits {
-    grid-template-columns: 1fr;
-    row-gap: 0;
-    padding: 1.5rem;
-  }
-
-  .workshop-benefits > .eyebrow,
-  .workshop-benefits h3,
-  .workshop-benefits-intro,
-  .workshop-benefit-list {
-    grid-column: 1;
-  }
-
-  .workshop-benefit-list {
-    grid-row: auto;
-    gap: 0.6rem;
-    margin-top: 1.4rem;
-  }
-
   .workshop-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
     gap: 0.75rem;
+  }
+
+  .workshop-entry-link {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: center;
+    column-gap: 0.85rem;
+  }
+
+  .workshop-image {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 6.5rem;
+    height: 6.5rem;
+    aspect-ratio: 1;
+  }
+
+  .workshop-entry h4 {
+    padding: 0.75rem 0.75rem 0.25rem 0;
+  }
+
+  .workshop-entry p {
+    padding: 0 0.75rem 0.75rem 0;
   }
 
   .workshop-facts {
@@ -1951,6 +1971,10 @@ h2 em {
   }
 
   .team-workshop-activity-list {
+    grid-template-columns: 1fr;
+  }
+
+  .team-workshop-booking-options {
     grid-template-columns: 1fr;
   }
 
