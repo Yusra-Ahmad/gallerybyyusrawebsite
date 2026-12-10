@@ -2,15 +2,17 @@ import {
   artworks,
   contact,
   workshops,
-} from "./site-content.js?v=artwork-sold-status-2026-12-09";
+} from "./site-content.js?v=site-language-2026-12-10.1";
 import {
   createArtworkCard,
   createCollectionUrl,
   getArtworkPageSize,
   getVisibleArtworks,
-} from "./artwork-gallery.js?v=artwork-sold-status-2026-12-09";
+} from "./artwork-gallery.js?v=site-language-2026-12-10.1";
 import { setupSiteNavigation } from "./site-nav.js";
+import { isGerman, setupSiteLanguage, translate } from "./site-i18n.js?v=site-language-2026-12-10.1";
 
+setupSiteLanguage();
 const artworkGrid = document.querySelector("#artwork-grid");
 const artworkShowMoreButton = document.querySelector("#artwork-show-more");
 const workshopList = document.querySelector("#workshop-list");
@@ -70,13 +72,13 @@ function renderArtworks(category = "all") {
     emptyState.className = "empty-state";
 
     const title = document.createElement("h3");
-    title.textContent = artworks.length === 0 ? "The collection is taking shape." : "More work soon.";
+    title.textContent = translate(artworks.length === 0 ? "The collection is taking shape." : "More work soon.");
 
     const message = document.createElement("p");
     message.textContent =
       artworks.length === 0
-        ? "Artwork will be added here. For now, enjoy a little glimpse into the studio above."
-        : "There are no pieces in this category just yet.";
+        ? translate("Artwork will be added here. For now, enjoy a little glimpse into the studio above.")
+        : translate("There are no pieces in this category just yet.");
 
     emptyState.append(title, message);
     artworkGrid.append(emptyState);
@@ -95,7 +97,7 @@ function renderWorkshops() {
   if (workshops.length === 0) {
     const message = document.createElement("p");
     message.className = "workshop-empty";
-    message.textContent = "Workshop offerings will be shared here soon.";
+    message.textContent = translate("Workshop offerings will be shared here soon.");
     workshopList.append(message);
     return;
   }
@@ -111,15 +113,15 @@ function renderWorkshops() {
     const image = document.createElement("img");
     image.className = "workshop-image";
     image.src = workshop.image;
-    image.alt = workshop.alt;
+    image.alt = translate(workshop.alt);
     image.loading = "lazy";
     image.decoding = "async";
 
     const title = document.createElement("h4");
-    title.textContent = workshop.title;
+    title.textContent = translate(workshop.title);
 
     const details = document.createElement("p");
-    details.textContent = workshop.description;
+    details.textContent = translate(workshop.description);
 
     link.append(image, title, details);
     entry.append(link);
@@ -129,12 +131,12 @@ function renderWorkshops() {
 
 function renderWorkshopGallery(workshop) {
   workshopGallery.replaceChildren();
-  workshopGalleryTitle.textContent = workshop.galleryTitle || "Past workshop moments";
+  workshopGalleryTitle.textContent = translate(workshop.galleryTitle || "Past workshop moments");
 
   if (workshop.gallery.length === 0) {
     const emptyState = document.createElement("p");
     emptyState.className = "workshop-gallery-empty";
-    emptyState.textContent = "Photos from past workshops will be added here.";
+    emptyState.textContent = translate("Photos from past workshops will be added here.");
     workshopGallery.append(emptyState);
     return;
   }
@@ -142,7 +144,7 @@ function renderWorkshopGallery(workshop) {
   workshop.gallery.forEach((photo) => {
     const image = document.createElement("img");
     image.src = photo.image;
-    image.alt = photo.alt;
+    image.alt = translate(photo.alt);
     image.loading = "lazy";
     image.decoding = "async";
     workshopGallery.append(image);
@@ -175,20 +177,22 @@ function renderWorkshopDetail() {
   }
 
   wasWorkshopDetail = true;
-  workshopDetailTitle.textContent = workshop.title;
-  workshopDetailDescription.textContent = workshop.description;
+  workshopDetailTitle.textContent = translate(workshop.title);
+  workshopDetailDescription.textContent = translate(workshop.description);
   workshopDetailImage.src = workshop.image;
-  workshopDetailImage.alt = workshop.alt;
+  workshopDetailImage.alt = translate(workshop.alt);
   workshopDetailBooking.href =
     workshop.slug === "quilling-with-painting"
       ? quillingWorkshopFormUrl
       : "https://forms.gle/DNwT2agG7HuWeEau7";
   workshopDetailBooking.target = "_blank";
   workshopDetailBooking.rel = "noopener noreferrer";
-  workshopDetailBooking.textContent = "Sign up for this workshop ↗";
+  workshopDetailBooking.textContent = `${translate("Sign up for this workshop")} ↗`;
   renderWorkshopGallery(workshop);
 
-  document.title = `${workshop.title} Workshop — Gallery by Yusra`;
+  document.title = isGerman()
+    ? `${translate(workshop.title)}-Workshop | Gallery by Yusra`
+    : `${workshop.title} Workshop — Gallery by Yusra`;
   window.scrollTo(0, 0);
   workshopDetailTitle.focus({ preventScroll: true });
 }
@@ -198,7 +202,7 @@ function renderContactLinks() {
     const emailLink = document.createElement("a");
     emailLink.className = "button";
     emailLink.href = `mailto:${contact.email}`;
-    emailLink.textContent = "Send an email";
+    emailLink.textContent = translate("Send an email");
     contactActions.append(emailLink);
   }
 
@@ -208,7 +212,7 @@ function renderContactLinks() {
     instagramLink.href = contact.instagramUrl;
     instagramLink.target = "_blank";
     instagramLink.rel = "noopener noreferrer";
-    instagramLink.textContent = "Ask about a workshop on Instagram";
+    instagramLink.textContent = translate("Ask about a workshop on Instagram");
     contactActions.append(instagramLink);
   }
 }

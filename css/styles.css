@@ -141,6 +141,27 @@ a:focus-visible {
   border-radius: 2rem;
 }
 
+.site-nav .language-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.language-switch span {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.language-switch a[aria-current="page"] {
+  color: var(--rust-dark);
+}
+
 .nav-contact span {
   color: var(--rust);
 }
@@ -1408,6 +1429,7 @@ h2 em {
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: clamp(2.5rem, 8vw, 7rem);
   align-items: start;
+  padding-bottom: clamp(2rem, 4vw, 4rem);
 }
 
 .workshop-faq-heading {
@@ -1628,6 +1650,24 @@ h2 em {
   line-height: 1.5;
 }
 
+.upcoming-workshop-text-details {
+  width: 100%;
+  margin-top: 0.7rem;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.upcoming-workshop-text-details summary {
+  color: var(--rust-dark);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.upcoming-workshop-text-details p {
+  margin: 0.55rem 0 0;
+}
+
 @media (max-width: 700px) {
   .upcoming-workshops {
     width: calc(100vw - 1rem);
@@ -1655,6 +1695,10 @@ h2 em {
     justify-self: center;
   }
 
+}
+
+.about-section {
+  padding-top: clamp(2rem, 4vw, 4rem);
 }
 
 .about-section > .eyebrow {

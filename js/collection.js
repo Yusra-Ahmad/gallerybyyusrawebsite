@@ -1,11 +1,13 @@
-import { artworks, getArtworkCategoryName } from "./site-content.js?v=artwork-sold-status-2026-12-09";
+import { artworks, getArtworkCategoryName } from "./site-content.js?v=site-language-2026-12-10.1";
 import {
   createArtworkCard,
   createCollectionUrl,
   getVisibleArtworks,
-} from "./artwork-gallery.js?v=artwork-sold-status-2026-12-09";
+} from "./artwork-gallery.js?v=site-language-2026-12-10.1";
 import { setupSiteNavigation } from "./site-nav.js";
+import { isGerman, setupSiteLanguage, translate } from "./site-i18n.js?v=site-language-2026-12-10.1";
 
+setupSiteLanguage();
 const grid = document.querySelector("#collection-grid");
 const filters = document.querySelector("#collection-filters");
 const title = document.querySelector("#collection-title");
@@ -39,7 +41,7 @@ function renderFilters() {
     const filter = document.createElement("a");
     filter.className = "filter-button";
     filter.href = createCollectionUrl(value);
-    filter.textContent = label;
+    filter.textContent = translate(label);
     if (value === category) {
       filter.classList.add("is-active");
       filter.setAttribute("aria-current", "page");
@@ -52,20 +54,22 @@ function renderCollection() {
   const visibleArtworks = getVisibleArtworks(artworks, category);
   updateUrl();
 
-  const categoryName = category === "all" ? "Artwork collection" : getArtworkCategoryName(category);
+  const categoryName = category === "all" ? translate("Artwork collection") : getArtworkCategoryName(category);
   if (category === "all") {
     const firstLine = document.createElement("span");
-    firstLine.textContent = "Find art that feels like ";
+    firstLine.textContent = translate("Find art that feels like ");
     const secondLine = document.createElement("em");
-    secondLine.textContent = "home.";
+    secondLine.textContent = translate("home.");
     title.replaceChildren(firstLine, secondLine);
   } else {
-    title.textContent = `${categoryName} artwork`;
+    title.textContent = isGerman() ? `${categoryName} – Kunstwerke` : `${categoryName} artwork`;
   }
   description.textContent =
     category === "all"
-      ? "Browse handmade calligraphy, quilling, alcohol ink art, and paintings."
-      : `Browse handmade ${categoryName} by Yusra.`;
+      ? translate("Browse handmade calligraphy, quilling, alcohol ink art, and paintings.")
+      : isGerman()
+        ? `Entdecke handgefertigte ${categoryName} von Yusra.`
+        : `Browse handmade ${categoryName} by Yusra.`;
   document.title = `${categoryName} | Gallery by Yusra`;
 
   grid.replaceChildren();

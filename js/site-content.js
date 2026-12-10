@@ -1,3 +1,5 @@
+import { translate } from "./site-i18n.js?v=site-language-2026-12-10.1";
+
 // Add artwork and workshop offerings here; no database or build step is needed.
 export function getArtworkSlug(artwork) {
   return (artwork.slug || artwork.title || artwork.description || artwork.alt)
@@ -10,7 +12,14 @@ export function getArtworkSlug(artwork) {
 }
 
 export function getArtworkCategoryName(category) {
-  return category === "ink-art" ? "alcohol ink art" : category.replaceAll("-", " ");
+  const labels = {
+    calligraphy: "Calligraphy",
+    quilling: "Quilling",
+    "ink-art": "Ink art",
+    painting: "Painting",
+  };
+  const label = labels[category] || category.replaceAll("-", " ");
+  return translate(label);
 }
 
 export const artworks = [

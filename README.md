@@ -16,6 +16,10 @@ Workshop offerings and their detail-page galleries are maintained in `js/site-co
 
 The homepage previews three workshops and links to the full activity list on `team-workshops.html`.
 
+## Languages
+
+The header language switch keeps visitors on the same page and adds `?lang=de` for German. English remains the default. The German view translates page content, navigation, artwork and workshop details, and the upcoming-event dialog. Event flyer artwork stays in its original English design, with dates and prices also available as readable page text.
+
 `404.html` is the branded not-found page used by GitHub Pages. Keep it out of `sitemap.xml`; it is for visitors following a broken or outdated link.
 
 Current public workshop dates, venues, prices, and flyer images are in the `#upcoming-workshops` dialog in `index.html`. Visitors can open it from the workshop section; each flyer links to the workshop enquiry form. Update or remove dated listings as soon as a session has passed, and confirm availability and booking links before publishing.

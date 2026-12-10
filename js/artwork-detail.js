@@ -3,9 +3,11 @@ import {
   contact,
   getArtworkCategoryName,
   getArtworkSlug,
-} from "./site-content.js?v=artwork-sold-status-2026-12-09";
+} from "./site-content.js?v=site-language-2026-12-10.1";
 import { setupSiteNavigation } from "./site-nav.js";
+import { isGerman, localizedUrl, setupSiteLanguage, translate } from "./site-i18n.js?v=site-language-2026-12-10.1";
 
+setupSiteLanguage();
 const detail = document.querySelector("#artwork-detail");
 const title = document.querySelector("#artwork-detail-title");
 const image = document.querySelector("#artwork-detail-image");
@@ -38,41 +40,49 @@ function setMetaContent(element, value) {
 function renderNotFound() {
   detail.hidden = true;
   notFound.hidden = false;
-  document.title = "Artwork not found — Gallery by Yusra";
-  descriptionMeta.content = "Explore handmade artwork by Gallery by Yusra in Berlin.";
-  canonical.href = "https://gallerybyyusra.com/artwork.html";
+  document.title = isGerman()
+    ? "Kunstwerk nicht gefunden — Gallery by Yusra"
+    : "Artwork not found — Gallery by Yusra";
+  descriptionMeta.content = translate("Explore handmade artwork by Gallery by Yusra in Berlin.");
+  canonical.href = new URL(localizedUrl("artwork.html"), homeUrl).href;
+  setMetaContent(openGraphUrl, canonical.href);
+  setMetaContent(openGraphTitle, document.title);
+  setMetaContent(openGraphDescription, descriptionMeta.content);
+  setMetaContent(twitterTitle, document.title);
+  setMetaContent(twitterDescription, descriptionMeta.content);
   document.querySelector('meta[name="robots"]').content = "noindex,follow";
 }
 
 function renderArtwork(artwork) {
-  const name = artwork.title || artwork.description || artwork.alt;
+  const name = translate(artwork.title || artwork.description || artwork.alt);
   const categoryName = getArtworkCategoryName(artwork.category);
-  const pageDescription = `${name} — handmade ${categoryName} by Yusra in Berlin. Enquire about this original artwork.`;
-  const canonicalUrl = new URL(
+  const pageDescription = isGerman()
+    ? `${name} — handgefertigte ${categoryName} von Yusra in Berlin. Frage nach diesem Originalkunstwerk.`
+    : `${name} — handmade ${categoryName} by Yusra in Berlin. Enquire about this original artwork.`;
+  const canonicalUrl = new URL(localizedUrl(
     `artwork.html?slug=${encodeURIComponent(getArtworkSlug(artwork))}`,
-    homeUrl,
-  ).href;
+  ), homeUrl).href;
   const currentStatus = artwork.status || "enquire";
 
   title.textContent = name;
   image.src = artwork.image;
-  image.alt = artwork.alt;
+  image.alt = translate(artwork.alt);
   category.textContent = categoryName;
   status.textContent =
-    currentStatus === "available" ? "Available" : currentStatus === "sold" ? "Sold" : "Enquire";
+    translate(currentStatus === "available" ? "Available" : currentStatus === "sold" ? "Sold" : "Enquire");
   status.dataset.status = currentStatus;
   price.textContent =
     currentStatus === "sold"
-      ? "Custom order · price on request"
+      ? translate("Custom order · price on request")
       : typeof artwork.price === "number"
         ? new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(artwork.price)
-        : "Price on request";
-  description.textContent = artwork.description || artwork.alt;
+        : translate("Price on request");
+  description.textContent = translate(artwork.description || artwork.alt);
   metadata.replaceChildren();
 
   const facts = [
-    ["Medium", artwork.medium],
-    ["Size", artwork.size],
+    [translate("Medium"), artwork.medium],
+    [translate("Size"), artwork.size],
   ].filter((fact) => fact[1]);
 
   facts.forEach(([label, value]) => {
@@ -90,17 +100,19 @@ function renderArtwork(artwork) {
   inquiry.rel = contact.instagramUrl ? "noopener noreferrer" : "";
   inquiry.textContent =
     currentStatus === "sold"
-      ? "Ask about a similar piece"
+      ? translate("Ask about a similar piece")
       : currentStatus === "available"
-        ? "Ask about buying"
-        : "Ask about availability";
+        ? translate("Ask about buying")
+        : translate("Ask about availability");
   inquiry.setAttribute("aria-label", `${inquiry.textContent}: ${name}`);
   inquiryNote.textContent =
     currentStatus === "sold"
-      ? "Message me on Instagram with the artwork title to ask about a similar piece, pricing, and delivery or collection options."
-      : "Message me on Instagram with the artwork title to ask about its price, availability, and delivery or collection options.";
+      ? translate("Message me on Instagram with the artwork title to ask about a similar piece, pricing, and delivery or collection options.")
+      : translate("Message me on Instagram with the artwork title to ask about its price, availability, and delivery or collection options.");
 
-  document.title = `${name} — Handmade ${categoryName} | Gallery by Yusra`;
+  document.title = isGerman()
+    ? `${name} — Handgefertigte ${categoryName} | Gallery by Yusra`
+    : `${name} — Handmade ${categoryName} | Gallery by Yusra`;
   canonical.href = canonicalUrl;
   setMetaContent(descriptionMeta, pageDescription);
   setMetaContent(openGraphUrl, canonicalUrl);
@@ -108,7 +120,7 @@ function renderArtwork(artwork) {
   setMetaContent(openGraphDescription, pageDescription);
   const absoluteImageUrl = new URL(artwork.image, homeUrl).href;
   setMetaContent(openGraphImage, absoluteImageUrl);
-  setMetaContent(openGraphImageAlt, artwork.alt);
+  setMetaContent(openGraphImageAlt, translate(artwork.alt));
   setMetaContent(twitterTitle, document.title);
   setMetaContent(twitterDescription, pageDescription);
   setMetaContent(twitterImage, absoluteImageUrl);
