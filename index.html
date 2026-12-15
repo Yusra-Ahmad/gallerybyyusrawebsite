@@ -25,8 +25,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Yusra at her Berlin art stall beside handmade artwork, with the words Gallery by Yusra — A little colour, a little meaning.">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="css/styles.css?v=site-language-2026-12-10.1">
-    <script type="module" src="js/main.js?v=site-language-2026-12-10.1"></script>
+    <link rel="stylesheet" href="css/styles.css?v=workshop-calendar-2026-12-15.2">
+    <script type="module" src="js/main.js?v=workshop-calendar-2026-12-15.6"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -48,6 +48,7 @@
       <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
         <a href="#artwork">Artwork</a>
         <a href="#workshops">Workshops</a>
+        <a class="js-open-workshop-dialog" href="#upcoming-workshops" aria-haspopup="dialog" aria-controls="upcoming-workshops">Upcoming dates</a>
         <a href="team-workshops.html">Team events</a>
         <a href="#about">About</a>
         <a class="nav-contact" href="#contact">Say hello <span aria-hidden="true">↗</span></a>
@@ -171,28 +172,59 @@
 
         <div class="upcoming-workshop-grid">
           <article class="upcoming-workshop-card">
-            <a class="upcoming-workshop-flyer" href="https://forms.gle/GM2MoxY5tszwrLCx6" target="_blank" rel="noopener noreferrer" aria-label="Register for the Quilling Greeting Cards workshop using the Google Form">
+            <div class="upcoming-workshop-flyer">
               <img src="assets/workshops/upcoming-quilling-greeting-cards.jpg" alt="Flyer for the Quilling Greeting Cards workshop on Sunday 20 December 2026 at Pimm Atelier in Berlin." loading="lazy" decoding="async">
-              <span>Register now <span aria-hidden="true">↗</span></span>
-            </a>
-            <details class="upcoming-workshop-text-details">
-              <summary>Event details</summary>
-              <p>Sunday, 20 December 2026 · 11:00–13:00 · Ages 8+ · Pimm Atelier, Hasseroderstraße 35, 12439 Berlin. Child €20 · Adult €25 · Parent + child €40 · Two adults €45. Children under 8 attend free with a paying parent. Materials included; make 1–2 greeting cards.</p>
-            </details>
+            </div>
+            <h3>Quilling Greeting Cards</h3>
+            <div class="calendar-event" data-event-id="quilling-greeting-cards-20261220" data-event-title="Quilling Greeting Cards Workshop" data-start="2026-12-20T11:00:00+01:00" data-end="2026-12-20T13:00:00+01:00" data-location="Pimm Atelier, Hasseroderstraße 35, 12439 Berlin" data-registration-status="open">
+              <time class="calendar-event-time" datetime="2026-12-20T11:00:00+01:00">Sunday, 20 December 2026 · 11:00–13:00</time>
+              <p class="calendar-event-location">Pimm Atelier, Hasseroderstraße 35, 12439 Berlin</p>
+              <p class="calendar-event-description">Ages 8+. Children under 8 can attend free with a paying parent. Materials included; make 1–2 greeting cards.</p>
+              <p class="calendar-event-price">Child €20 · Adult €25 · Parent + child €40 · Two adults €45</p>
+              <div class="calendar-event-status" data-status="open" role="status">Open</div>
+              <div class="calendar-event-actions">
+                <a class="button button-dark calendar-event-register" href="https://forms.gle/GM2MoxY5tszwrLCx6" target="_blank" rel="noopener noreferrer" aria-label="Register for the Quilling Greeting Cards workshop using the Google Form">Register now <span aria-hidden="true">↗</span></a>
+                <div class="calendar-actions" role="group" aria-label="Calendar options" hidden>
+                  <a class="calendar-action calendar-event-google" href="https://calendar.google.com/calendar/render" target="_blank" rel="noopener noreferrer" aria-label="Add to Google Calendar">Add to calendar</a>
+                </div>
+              </div>
+            </div>
           </article>
 
-          <article class="upcoming-workshop-card upcoming-workshop-card-in-progress">
-            <a class="upcoming-workshop-flyer" href="https://forms.gle/DNwT2agG7HuWeEau7" target="_blank" rel="noopener noreferrer" aria-label="Register for the remaining Arabic Calligraphy sessions using the Google Form">
-              <img src="assets/workshops/upcoming-arabic-calligraphy-course.jpg" alt="Flyer for the four-day Arabic Calligraphy course, with Monday sessions in December 2026." loading="lazy" decoding="async">
-              <span>Register for the remaining sessions <span aria-hidden="true">↗</span></span>
-            </a>
-            <p class="upcoming-workshop-status">Course started 7 December. Register for the remaining sessions.</p>
-            <details class="upcoming-workshop-text-details">
-              <summary>Event details</summary>
-              <p>4-day course: Mondays, 7, 14, 21 and 28 December 2026, 19:00–21:00. The course began on 7 December. Complete course €100; one-day workshop €30; starter kit €12.</p>
-            </details>
+          <article class="upcoming-workshop-card">
+            <div class="upcoming-workshop-flyer">
+              <img src="assets/workshops/arabic-calligraphy.jpg" alt="Arabic calligraphy artwork displayed beside red flowers." loading="lazy" decoding="async">
+            </div>
+            <h3>Arabic Calligraphy · remaining sessions</h3>
+            <div class="upcoming-workshop-sessions">
+              <div class="calendar-event" data-event-id="arabic-calligraphy-20261221" data-event-title="Arabic Calligraphy Workshop" data-start="2026-12-21T19:00:00+01:00" data-end="2026-12-21T21:00:00+01:00" data-location="Hasselwerderstraße 35, 12439 Berlin" data-registration-status="open">
+                <time class="calendar-event-time" datetime="2026-12-21T19:00:00+01:00">Monday, 21 December 2026 · 19:00–21:00</time>
+                <p class="calendar-event-location">Hasselwerderstraße 35, 12439 Berlin</p>
+                <p class="calendar-event-description">Price for the remaining sessions: please enquire.</p>
+                <div class="calendar-event-status" data-status="open" role="status">Open</div>
+                <div class="calendar-event-actions">
+                  <a class="button button-dark calendar-event-register" href="https://forms.gle/DNwT2agG7HuWeEau7" target="_blank" rel="noopener noreferrer" aria-label="Register for the remaining Arabic Calligraphy sessions using the Google Form">Register now <span aria-hidden="true">↗</span></a>
+                  <div class="calendar-actions" role="group" aria-label="Calendar options" hidden>
+                    <a class="calendar-action calendar-event-google" href="https://calendar.google.com/calendar/render" target="_blank" rel="noopener noreferrer" aria-label="Add to Google Calendar">Add to calendar</a>
+                  </div>
+                </div>
+              </div>
+              <div class="calendar-event" data-event-id="arabic-calligraphy-20261228" data-event-title="Arabic Calligraphy Workshop" data-start="2026-12-28T19:00:00+01:00" data-end="2026-12-28T21:00:00+01:00" data-location="Hasselwerderstraße 35, 12439 Berlin" data-registration-status="open">
+                <time class="calendar-event-time" datetime="2026-12-28T19:00:00+01:00">Monday, 28 December 2026 · 19:00–21:00</time>
+                <p class="calendar-event-location">Hasselwerderstraße 35, 12439 Berlin</p>
+                <p class="calendar-event-description">Price for the remaining sessions: please enquire.</p>
+                <div class="calendar-event-status" data-status="open" role="status">Open</div>
+                <div class="calendar-event-actions">
+                  <a class="button button-dark calendar-event-register" href="https://forms.gle/DNwT2agG7HuWeEau7" target="_blank" rel="noopener noreferrer" aria-label="Register for the remaining Arabic Calligraphy sessions using the Google Form">Register now <span aria-hidden="true">↗</span></a>
+                  <div class="calendar-actions" role="group" aria-label="Calendar options" hidden>
+                    <a class="calendar-action calendar-event-google" href="https://calendar.google.com/calendar/render" target="_blank" rel="noopener noreferrer" aria-label="Add to Google Calendar">Add to calendar</a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
+        <p class="upcoming-workshop-empty" hidden>No upcoming workshops right now. Please check back soon.</p>
       </dialog>
 
       <section class="workshop-detail-section section-space" id="workshop-detail" aria-labelledby="workshop-detail-title" hidden>

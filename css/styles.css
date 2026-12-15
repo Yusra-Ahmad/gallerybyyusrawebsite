@@ -1668,6 +1668,92 @@ h2 em {
   margin: 0.55rem 0 0;
 }
 
+.calendar-event {
+  display: grid;
+  width: 100%;
+  gap: 0.65rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.calendar-event-time {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.calendar-event-location,
+.calendar-event-description,
+.calendar-event-price {
+  margin: 0;
+}
+
+.calendar-event-price {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.calendar-event-status {
+  width: fit-content;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: #e8f3ec;
+  color: #245c3b;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.calendar-event-status[data-status="full"] {
+  background: #f7e8e8;
+  color: #873c3c;
+}
+
+.calendar-event-actions,
+.calendar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.calendar-event-register {
+  font-size: 0.82rem;
+}
+
+.calendar-action {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rust-dark);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.calendar-action:hover {
+  border-color: var(--rust-dark);
+  background: var(--paper-deep);
+}
+
+.upcoming-workshop-empty {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
 @media (max-width: 700px) {
   .upcoming-workshops {
     width: calc(100vw - 1rem);

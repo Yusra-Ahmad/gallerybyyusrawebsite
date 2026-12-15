@@ -22,6 +22,6 @@ The header language switch keeps visitors on the same page and adds `?lang=de` f
 
 `404.html` is the branded not-found page used by GitHub Pages. Keep it out of `sitemap.xml`; it is for visitors following a broken or outdated link.
 
-Current public workshop dates, venues, prices, and flyer images are in the `#upcoming-workshops` dialog in `index.html`. Visitors can open it from the workshop section; each flyer links to the workshop enquiry form. Update or remove dated listings as soon as a session has passed, and confirm availability and booking links before publishing.
+Current public workshop dates, venues, prices, availability, and flyer images are maintained in the `#upcoming-workshops` dialog in `index.html`. Visitors can open it from the workshop section or the header's Upcoming dates link; each event has a registration link and a Google Calendar link. Availability is maintained manually with each event's `data-registration-status` value (`open` or `full`); full sessions hide their registration link. Past events are hidden automatically based on their start time, and the empty state appears when no upcoming sessions remain. Confirm event details and booking links before publishing.
 
 The same static files can be served from a GitHub Pages project URL or a custom domain later.

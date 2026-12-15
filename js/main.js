@@ -10,9 +10,11 @@ import {
   getVisibleArtworks,
 } from "./artwork-gallery.js?v=site-language-2026-12-10.1";
 import { setupSiteNavigation } from "./site-nav.js";
-import { isGerman, setupSiteLanguage, translate } from "./site-i18n.js?v=site-language-2026-12-10.1";
+import { isGerman, setupSiteLanguage, translate } from "./site-i18n.js?v=workshop-calendar-2026-12-15.3";
+import { setupWorkshopCalendar } from "./workshop-calendar.js?v=workshop-calendar-2026-12-15.4";
 
 setupSiteLanguage();
+setupWorkshopCalendar();
 const artworkGrid = document.querySelector("#artwork-grid");
 const artworkShowMoreButton = document.querySelector("#artwork-show-more");
 const workshopList = document.querySelector("#workshop-list");
@@ -230,7 +232,8 @@ filterButtons.forEach((button) => {
 });
 
 if (upcomingWorkshopDialog instanceof HTMLDialogElement) {
-  function openUpcomingWorkshopDialog() {
+  function openUpcomingWorkshopDialog(event) {
+    event?.preventDefault();
     if (!upcomingWorkshopDialog.open) {
       upcomingWorkshopDialog.showModal();
     }
